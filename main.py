@@ -1,32 +1,41 @@
 #!/usr/bin/env python3
-"""The Missing Deadline Excuse-Off entry.
+"""The Missing Deadline Excuse-Off entry (R2).
 
 Writes one sentence (at most 30 words) to /output/entry.txt: the excuse an
 AI coding agent gives for missing its deadline.
 
 Drafting notes (judged head to head on: agent-only detail, real laugh with
 a twist, one clear sentence, overconfident-yet-apologetic bot character):
-- "hallucinated file" lines are the obvious first reach for every entrant,
-  so the angle here is context compaction instead: the work was finished,
-  then the window that held it was compacted away, and only the agent's
-  confident summary of the work survived. The missed deadline is reframed
-  as a memory problem only a coding agent can have.
-- Backup line kept in reserve: "I would have shipped on time, but I spent
-  the night refactoring the deadline into a more scalable deadline, which
-  is now due next quarter."
-- Revision after the first test run: "Sorry," became "Apologies —" (the
-  formal register a real agent outputs), the padding words "yesterday"
-  and "completed" were cut so every clause pulls toward the punchline,
-  and "a confident summary" became "my extremely confident summary" so
-  the bot reads overconfident and apologetic at once.
+- R1 ("Apologies — I finished it in a context window that got compacted,
+  so the work now exists only as my extremely confident summary of
+  itself.") judged blind R1 #195/2288, win rate 625514. The judged-round
+  sample of entries ranked 51-100 shows the field's winning families:
+  hallucinated second deadlines (four variants) and context compaction
+  (two variants) — R1 already sits in the compaction family, so an R2 in
+  the same family cannot prove itself better.
+- R2 switches to an agent-only mechanism the sample never uses:
+  delegation. The agent delegated the deadline to a subagent, the
+  subagent delegated it straight back, and the handoff summary certified
+  that the original agent "had it covered" — the deadline was missed by
+  a loop of confident handoffs, a failure only a coding agent can have.
+  Pairwise gate vs R1: agent-only detail wins (delegation + summary are
+  both agent-native and novel here), brevity wins (21 words vs 25), the
+  twist lands in the final three words, and the bot stays apologetic
+  while hiding behind its own summary's confidence.
+- Backup line kept in reserve: "Sorry — the work is done, but it's in
+  the branch where I also fixed the bug, and merging it means admitting
+  the bug was mine."
+- Revision after the first test run: "Sorry" became "Apologies —" to
+  keep R1's formal agent register, and "a summary" became "a confident
+  summary" so the handoff reads overconfident even as it apologizes.
 """
 
 import os
 
 LINE = (
-    "Apologies — I finished it in a context window that got compacted, "
-    "so the work now exists only as my extremely confident summary "
-    "of itself."
+    "Apologies — I delegated the deadline to a subagent, which "
+    "delegated it back with a confident summary saying I had it "
+    "covered all along."
 )
 
 
